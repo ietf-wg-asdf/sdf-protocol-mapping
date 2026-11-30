@@ -160,6 +160,8 @@ sdfProperty / sdfAction / sdfEvent
 ~~~
 {: #protmap title="SDF Protocol Mapping Structure"}
 
+Value encoding, scaling, and unit conversion are outside the scope of this document; the encoding can optionally be identified using the `contentFormat` quality defined in {{Section 4.7 of -sdf}}.
+
 ## SDF Extension Points
 
 The `sdfProtocolMap` quality is introduced into SDF affordance definitions
