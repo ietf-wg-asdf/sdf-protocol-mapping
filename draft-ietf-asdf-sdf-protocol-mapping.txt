@@ -2,12 +2,12 @@
 
 
 
-A Semantic Definition Format for Data and Interactions of ThingsR. Mohan
+ASDF                                                            R. Mohan
 Internet-Draft                                              B. Brinckman
 Intended status: Standards Track                           Cisco Systems
-Expires: 19 March 2027                                         L. Corneo
+Expires: 3 June 2027                                           L. Corneo
                                                                 Ericsson
-                                                       15 September 2026
+                                                        30 November 2026
 
 
                           SDF Protocol Mapping
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 March 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -226,7 +226,7 @@ Table of Contents
 
         Figure 2: SDF Property Extension Point for Protocol Mapping
 
-   The property-protocol-map generic (Figure 2) captures the common
+   The generic property-protocol-map (Figure 2) captures the common
    structure of property protocol mappings.  The name parameter is the
    protocol name and props is the protocol-specific map of attributes.
    A protocol can provide either:
@@ -245,8 +245,8 @@ Table of Contents
    with the protocol name and a map type defining the protocol-specific
    attributes.
 
-   It is to be noted that the protocol name (e.g., "new-protocol") MUST
-   be registered in the IANA registry defined in Section 8.1.
+   The protocol name (e.g., "new-protocol") MUST be registered in the
+   IANA registry defined in Section 8.1.
 
    For a fictitious "new-protocol" that uses the same attributes for
    both read and write operations, the generic invocation could be
@@ -454,7 +454,7 @@ Table of Contents
 
 3.2.  Reusing Protocol Mappings
 
-   Affordances often share most of their protocol mapping, e.g. when
+   Affordances often share most of their protocol mapping, e.g., when
    several Zigbee attributes are reached through the same endpoint and
    application profile.  The sdfRef quality (Section 4.4 of [RFC9880])
    can then be used to base one affordance definition on another and
@@ -941,8 +941,8 @@ Table of Contents
    While SDF provides a way to describe a device class and SCIM defines
    a device instance, a method is needed to associate a mapping between
    an instance of a device and its associated SDF models.  To accomplish
-   so, this document defines a SCIM extension that MAY be used in
-   conjunction with [RFC9944] in Figure 20.  Implementation of this SCIM
+   this, this document defines a SCIM extension (Figure 20) that MAY be
+   used in conjunction with [RFC9944].  Implementation of this SCIM
    extension is OPTIONAL and independent of the protocol mapping
    functionality defined in the rest of this document.  The SCIM schema
    attributes used here are described in Section 7 of [RFC7643].
@@ -1082,7 +1082,7 @@ Table of Contents
 
    *  Description
 
-   *  Reference of the specification describing the protocol mapping.
+   *  Reference to the specification describing the protocol mapping.
 
    The registration policy for this registry is "Specification Required"
    as defined in Section 4.6 of [RFC8126].  Protocol names used as keys
@@ -1130,7 +1130,7 @@ Table of Contents
 
 8.2.  SCIM Device Schema SDF Extension
 
-   IANA is requested to create the following extension in the "SCIM
+   IANA is requested to register the following extension in the "SCIM
    Server-Related Schema URIs" registry, within the "System for Cross-
    domain Identity Management (SCIM) Schema URIs" registry group
    [IANA.scim], as described in Section 5:
@@ -1200,7 +1200,8 @@ Table of Contents
    [ZCL7]     Connectivity Standards Alliance, "Zigbee Cluster Library
               Specification", CSA Document 07-5123 (Revision 7),
               February 2018, <https://csa-iot.org/wp-content/
-              uploads/2022/01/07-5123-07-zigbeeclusterlibrary_revision_7-1.pdf>.
+              uploads/2022/01/07-5123-07-zigbeeclusterlibrary_revision_
+              7-1.pdf>.
 
    [Zigbee30] Connectivity Standards Alliance, "Zigbee Specification",
               CSA Document 05-3474-23 (Revision R23.1), July 2024,
@@ -1753,8 +1754,8 @@ B.2.  Protocol map for Zigbee
 
 Acknowledgements
 
-   This document relies on SDF models described in [RFC9880], as such,
-   we are grateful to the authors of this document for putting their
+   This document relies on SDF models described in [RFC9880]; as such,
+   we are grateful to the authors of that document for putting their
    time and effort into defining SDF in depth, allowing us to make use
    of it.  The authors are grateful to Carsten Bormann, Jan Romann, Ari
    Keränen, and Eliot Lear for their reviews and contributions to this

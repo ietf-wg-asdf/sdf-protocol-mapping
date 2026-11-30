@@ -18,23 +18,23 @@ Energy and Zigbee, and the mechanism can be extended to other protocols such as
 HTTP and CoAP. This document also describes a method to extend SCIM with an SDF
 model mapping. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="IoT" name="keyword">
 <meta content="draft-ietf-asdf-sdf-protocol-mapping-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.7
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.11.7
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.8.3
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-asdf-sdf-protocol-mapping.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1035,7 +1035,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1050,11 +1050,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">sdf-protocol-mapping</td>
-<td class="right">September 2026</td>
+<td class="right">November 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Mohan, et al.</td>
-<td class="center">Expires 19 March 2027</td>
+<td class="center">Expires 3 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1062,17 +1062,17 @@ svg {
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
 <dt class="label-workgroup">Workgroup:</dt>
-<dd class="workgroup">A Semantic Definition Format for Data and Interactions of Things</dd>
+<dd class="workgroup">ASDF</dd>
 <dt class="label-internet-draft">Internet-Draft:</dt>
 <dd class="internet-draft">draft-ietf-asdf-sdf-protocol-mapping-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-09-15" class="published">15 September 2026</time>
+<time datetime="2026-11-30" class="published">30 November 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-03-19">19 March 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-03">3 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1136,7 +1136,7 @@ model mapping.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 19 March 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 3 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1447,7 +1447,7 @@ property-protocol-map&lt;name, props, read-props, write-props&gt; = (
 <a href="#name-sdf-property-extension-poin" class="selfRef">SDF Property Extension Point for Protocol Mapping</a>
             </figcaption></figure>
 </div>
-<p id="section-3.1.1-3">The <code>property-protocol-map</code> generic (<a href="#sdf-prop-ext" class="auto internal xref">Figure 2</a>) captures the common
+<p id="section-3.1.1-3">The generic <code>property-protocol-map</code> (<a href="#sdf-prop-ext" class="auto internal xref">Figure 2</a>) captures the common
 structure of property protocol mappings. The <code>name</code> parameter is the protocol
 name and <code>props</code> is the protocol-specific map of attributes. A protocol can
 provide either:<a href="#section-3.1.1-3" class="pilcrow">¶</a></p>
@@ -1465,7 +1465,7 @@ attributes for each direction.<a href="#section-3.1.1-4.2.1" class="pilcrow">¶<
 <p id="section-3.1.1-6">To extend <code>$$SDF-PROPERTY-PROTOCOL-MAP</code> for a new protocol (e.g.,
 "new-protocol"), implementers <span class="bcp14">MUST</span> use the <code>property-protocol-map</code> generic with
 the protocol name and a map type defining the protocol-specific attributes.<a href="#section-3.1.1-6" class="pilcrow">¶</a></p>
-<p id="section-3.1.1-7">It is to be noted that the protocol <code>name</code> (e.g., "new-protocol") <span class="bcp14">MUST</span> be
+<p id="section-3.1.1-7">The protocol <code>name</code> (e.g., "new-protocol") <span class="bcp14">MUST</span> be
 registered in the IANA registry defined in <a href="#iana-prot-map" class="auto internal xref">Section 8.1</a>.<a href="#section-3.1.1-7" class="pilcrow">¶</a></p>
 <p id="section-3.1.1-8">For a fictitious "new-protocol" that uses the same attributes for both read
 and write operations, the generic invocation could be defined as:<a href="#section-3.1.1-8" class="pilcrow">¶</a></p>
@@ -1742,7 +1742,7 @@ new-protocol-event = {
         <h3 id="name-reusing-protocol-mappings">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-reusing-protocol-mappings" class="section-name selfRef">Reusing Protocol Mappings</a>
         </h3>
-<p id="section-3.2-1">Affordances often share most of their protocol mapping, e.g. when several Zigbee
+<p id="section-3.2-1">Affordances often share most of their protocol mapping, e.g., when several Zigbee
 attributes are reached through the same endpoint and application profile. The
 <code>sdfRef</code> quality (<span><a href="https://rfc-editor.org/rfc/rfc9880#section-4.4" class="relref">Section 4.4</a> of [<a href="#RFC9880" class="cite xref">RFC9880</a>]</span>) can then be used to base one affordance
 definition on another and patch only the differing protocol attributes; a <code>null</code>
@@ -2318,9 +2318,9 @@ zigbee-action-map = {
       </h2>
 <p id="section-5-1">While SDF provides a way to describe a device class and SCIM defines a device
 instance, a method is needed to associate a mapping between an instance of a
-device and its associated SDF models. To accomplish so, this document defines
-a SCIM extension that <span class="bcp14">MAY</span> be used in conjunction with
-<span>[<a href="#RFC9944" class="cite xref">RFC9944</a>]</span> in <a href="#scim-sdf-extension-schema" class="auto internal xref">Figure 20</a>. Implementation
+device and its associated SDF models. To accomplish this, this document defines
+a SCIM extension (<a href="#scim-sdf-extension-schema" class="auto internal xref">Figure 20</a>) that <span class="bcp14">MAY</span> be used in conjunction
+with <span>[<a href="#RFC9944" class="cite xref">RFC9944</a>]</span>. Implementation
 of this SCIM extension is <span class="bcp14">OPTIONAL</span> and independent of the protocol mapping
 functionality defined in the rest of this document. The SCIM schema attributes
 used here are described in Section 7 of <span>[<a href="#RFC7643" class="cite xref">RFC7643</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
@@ -2475,7 +2475,7 @@ the "Semantic Definition Format (SDF)" registry group <span>[<a href="#IANA.sdf"
             <p id="section-8.1-2.3.1">Description<a href="#section-8.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.1-2.4">
-            <p id="section-8.1-2.4.1">Reference of the specification describing the protocol mapping.<a href="#section-8.1-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-8.1-2.4.1">Reference to the specification describing the protocol mapping.<a href="#section-8.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-8.1-3">The registration policy for this registry is "Specification Required" as
@@ -2545,7 +2545,7 @@ They should verify that updates preserve backward compatibility with deployed im
         <h3 id="name-scim-device-schema-sdf-exte">
 <a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-scim-device-schema-sdf-exte" class="section-name selfRef">SCIM Device Schema SDF Extension</a>
         </h3>
-<p id="section-8.2-1">IANA is requested to create the following extension in the "SCIM
+<p id="section-8.2-1">IANA is requested to register the following extension in the "SCIM
 Server-Related Schema URIs" registry, within the "System for Cross-domain
 Identity Management (SCIM) Schema URIs" registry group <span>[<a href="#IANA.scim" class="cite xref">IANA.scim</a>]</span>, as
 described in <a href="#scim-sdf-extension" class="auto internal xref">Section 5</a>:<a href="#section-8.2-1" class="pilcrow">¶</a></p>
@@ -3241,7 +3241,9 @@ components:
       <h2 id="name-acknowledgements">
 <a href="#name-acknowledgements" class="section-name selfRef">Acknowledgements</a>
       </h2>
-<p id="appendix-C-1">This document relies on SDF models described in <span>[<a href="#RFC9880" class="cite xref">RFC9880</a>]</span>, as such, we are grateful to the authors of this document for putting their time and effort into defining SDF in depth, allowing us to make use of it.
+<p id="appendix-C-1">This document relies on SDF models described in <span>[<a href="#RFC9880" class="cite xref">RFC9880</a>]</span>; as such, we are
+grateful to the authors of that document for putting their time and effort
+into defining SDF in depth, allowing us to make use of it.
 The authors are grateful to Carsten Bormann, Jan Romann, Ari Keränen, and Eliot Lear
 for their reviews and contributions to this document,
 in particular Jan Romann for his help with the CDDL definitions (<a href="#sdf-protocol-map-cddl" class="auto internal xref">Figure 21</a>)
