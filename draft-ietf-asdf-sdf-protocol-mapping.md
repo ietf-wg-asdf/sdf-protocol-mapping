@@ -54,7 +54,7 @@ normative:
       org: Bluetooth SIG
     date: 2021-07-13
     target: https://www.bluetooth.com/specifications/specs/core-specification-5-3/
-  Zigbee30:
+  ZigbeeR231:
     title: "Zigbee Specification"
     author:
       org: Connectivity Standards Alliance
@@ -98,7 +98,7 @@ access the device. Moreover, such a mechanism
 needs to be extensible for enabling implementers to provide novel SDF protocol
 mappings to expand the SDF ecosystem. SDF protocol mappings may target a variety
 of protocols spanning from non-IP protocols commonly used in IoT environments,
-such as {{BLE53}} and {{Zigbee30}}, to IP-based protocols such as HTTP
+such as {{BLE53}} and {{ZigbeeR231}}, to IP-based protocols such as HTTP
 {{?RFC9110}} and CoAP {{?RFC7252}}. This document provides the required
 mechanism by defining:
 
@@ -591,7 +591,7 @@ Here is an example of an `isPresent` event using BLE advertisements:
 ## Zigbee {#zigbee-pm}
 
 The Zigbee protocol mapping allows SDF models to specify how properties,
-actions, and events should be accessed using the Zigbee protocol {{Zigbee30}}.
+actions, and events should be accessed using the Zigbee protocol {{ZigbeeR231}}.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.
 
@@ -611,7 +611,7 @@ Where:
 - `clusterID` is the Zigbee cluster ID that corresponds to the SDF property.
 - `attributeID` is the Zigbee attribute ID that corresponds to the SDF property.
 - `attributeType` is the Zigbee data type of the attribute, as defined by the Zigbee Cluster Library {{ZCL7}}.
-- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{Zigbee30}}.
+- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{ZigbeeR231}}.
 - `manufacturerCode` is the Zigbee manufacturer code of the attribute (optional).
 
 For example, a Zigbee protocol mapping for a temperature property may look as
