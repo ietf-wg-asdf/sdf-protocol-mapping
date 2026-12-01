@@ -1274,6 +1274,9 @@ model mapping.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
                 <p id="section-toc.1-1.11.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-protocol-map-for-zigbee" class="internal xref">Protocol map for Zigbee</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
+                <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-rfc-editor-note" class="internal xref">RFC Editor Note</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
@@ -2803,7 +2806,7 @@ zigbee-action-map = {
 <p id="appendix-B-1">The following non-normative model is provided for convenience of the implementer.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <span id="name-openapi-model"></span><div id="protocolmapmodel">
 <figure id="figure-22">
-        <div class="breakable lang-yaml sourcecode" id="appendix-B-2.1">
+        <div class="lang-yaml sourcecode" id="appendix-B-2.1">
 <pre>&lt;CODE BEGINS&gt; file "ProtocolMap.yaml"
 
 =============== NOTE: '\' line wrapping per RFC 8792 ================
@@ -2812,9 +2815,7 @@ openapi: 3.0.3
 info:
   title: SDF Protocol Mapping
   description: |-
-    SDF Protocol Mapping. When adding a
-    new protocol mapping please add a reference to the protocol map
-    for all the schemas in this file.
+    SDF Protocol Mapping.
   version: 0.10.0
 externalDocs:
   description: SDF Protocol Mapping IETF draft
@@ -3236,6 +3237,19 @@ components:
 <a href="#name-openapi-model-for-zigbee" class="selfRef">OpenAPI model for Zigbee</a>
           </figcaption></figure>
 </div>
+</section>
+</div>
+<div id="rfc-editor-note">
+<section id="appendix-B.3">
+        <h3 id="name-rfc-editor-note">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-rfc-editor-note" class="section-name selfRef">RFC Editor Note</a>
+        </h3>
+<p id="appendix-B.3-1">This section is to be removed before publishing as an RFC.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-2">For all three OpenAPI models (<code>ProtocolMap.yaml</code>, <code>ProtocolMap-BLE.yaml</code>, and
+<code>ProtocolMap-Zigbee.yaml</code>), please set <code>info.version</code> to <code>1.0.0</code>, change
+<code>externalDocs.description</code> to <code>SDF Protocol Mapping</code>, and replace
+<code>externalDocs.url</code> with <code>https://www.rfc-editor.org/rfc/rfcXXXX.html</code>, where
+<code>XXXX</code> is the assigned RFC number.<a href="#appendix-B.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>

@@ -106,6 +106,7 @@ Table of Contents
    Appendix B.  OpenAPI Definition
      B.1.  Protocol map for BLE
      B.2.  Protocol map for Zigbee
+     B.3.  RFC Editor Note
    Acknowledgements
    Authors' Addresses
 
@@ -1360,9 +1361,7 @@ Appendix B.  OpenAPI Definition
    info:
      title: SDF Protocol Mapping
      description: |-
-       SDF Protocol Mapping. When adding a
-       new protocol mapping please add a reference to the protocol map
-       for all the schemas in this file.
+       SDF Protocol Mapping.
      version: 0.10.0
    externalDocs:
      description: SDF Protocol Mapping IETF draft
@@ -1757,6 +1756,16 @@ B.2.  Protocol map for Zigbee
    <CODE ENDS>
 
                     Figure 24: OpenAPI model for Zigbee
+
+B.3.  RFC Editor Note
+
+   This section is to be removed before publishing as an RFC.
+
+   For all three OpenAPI models (ProtocolMap.yaml, ProtocolMap-BLE.yaml,
+   and ProtocolMap-Zigbee.yaml), please set info.version to 1.0.0,
+   change externalDocs.description to SDF Protocol Mapping, and replace
+   externalDocs.url with https://www.rfc-editor.org/rfc/rfcXXXX.html,
+   where XXXX is the assigned RFC number.
 
 Acknowledgements
 
