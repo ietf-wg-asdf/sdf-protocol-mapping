@@ -3,7 +3,7 @@ info:
   title: SDF Protocol Mapping
   description: |-
     SDF Protocol Mapping.
-  version: 0.10.0
+  version: 0.13.0
 externalDocs:
   description: SDF Protocol Mapping IETF draft
   url: https://datatracker.ietf.org/doc/draft-ietf-asdf-sdf-protocol-mapping/
