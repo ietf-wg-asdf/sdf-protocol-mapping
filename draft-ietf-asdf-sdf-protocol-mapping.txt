@@ -123,9 +123,9 @@ Table of Contents
    extensible for enabling implementers to provide novel SDF protocol
    mappings to expand the SDF ecosystem.  SDF protocol mappings may
    target a variety of protocols spanning from non-IP protocols commonly
-   used in IoT environments, such as [BLE53] and [Zigbee30], to IP-based
-   protocols such as HTTP [RFC9110] and CoAP [RFC7252].  This document
-   provides the required mechanism by defining:
+   used in IoT environments, such as [BLE70] and [ZigbeeR232], to IP-
+   based protocols such as HTTP [RFC9110] and CoAP [RFC7252].  This
+   document provides the required mechanism by defining:
 
    *  The sdfProtocolMap quality, which allows SDF models to include
       protocol-specific mapping information attached to the protocol-
@@ -543,7 +543,7 @@ Table of Contents
 
    The BLE protocol mapping allows SDF models to specify how properties
    and events should be accessed using Bluetooth Low Energy (BLE)
-   protocol [BLE53].  The mapping includes details such as service IDs
+   protocol [BLE70].  The mapping includes details such as service IDs
    and characteristic IDs that are used to access the corresponding SDF
    affordances.
 
@@ -678,7 +678,7 @@ Table of Contents
 
    The Zigbee protocol mapping allows SDF models to specify how
    properties, actions, and events should be accessed using the Zigbee
-   protocol [Zigbee30].  The mapping includes details such as cluster
+   protocol [ZigbeeR232].  The mapping includes details such as cluster
    IDs and attribute IDs that are used to access the corresponding SDF
    affordances.
 
@@ -718,11 +718,11 @@ Table of Contents
       property.
 
    *  attributeType is the Zigbee data type of the attribute, as defined
-      by the Zigbee Cluster Library [ZCL7].
+      by the Zigbee Cluster Library [ZCL8].
 
    *  profileID is the Zigbee application profile ID (optional).  If not
       provided, it defaults to the Home Automation profile (0x0104),
-      which is the default application profile defined in [Zigbee30].
+      which is the default application profile defined in [ZigbeeR232].
 
    *  manufacturerCode is the Zigbee manufacturer code of the attribute
       (optional).
@@ -837,7 +837,7 @@ Table of Contents
       triggers a report (optional).  It only applies when type is
       "attribute_reporting" and to attributes whose attributeType is one
       of the "analog" data types defined by the Zigbee Cluster Library
-      [ZCL7] (e.g., unsigned and signed integers, floating point
+      [ZCL8] (e.g., unsigned and signed integers, floating point
       numbers), as opposed to "discrete" data types (e.g., booleans,
       enumerations, bitmaps), for which reporting a minimum change is
       not meaningful.  The value is interpreted in the same Zigbee data
@@ -1187,10 +1187,10 @@ Table of Contents
 
 9.1.  Normative References
 
-   [BLE53]    Bluetooth SIG, "Bluetooth Core Specification Version 5.3",
-              13 July 2021,
+   [BLE70]    Bluetooth SIG, "Bluetooth Core Specification Version 7.0",
+              2 November 2026,
               <https://www.bluetooth.com/specifications/specs/core-
-              specification-5-3/>.
+              specification-7-0/>.
 
    [IANA.scim]
               IANA, "System for Cross-domain Identity Management (SCIM)
@@ -1234,16 +1234,16 @@ Table of Contents
               Management (SCIM) Model", RFC 9944, DOI 10.17487/RFC9944,
               May 2026, <https://www.rfc-editor.org/rfc/rfc9944>.
 
-   [ZCL7]     Connectivity Standards Alliance, "Zigbee Cluster Library
-              Specification", CSA Document 07-5123 (Revision 7),
-              February 2018, <https://csa-iot.org/wp-content/
-              uploads/2022/01/07-5123-07-zigbeeclusterlibrary_revision_
-              7-1.pdf>.
+   [ZCL8]     Connectivity Standards Alliance, "Zigbee Cluster Library
+              Specification", CSA Document 07-5123 (Revision 8),
+              December 2019, <https://csa-iot.org/wp-content/
+              uploads/2022/01/07-5123-08-Zigbee-Cluster-Library-1.pdf>.
 
-   [Zigbee30] Connectivity Standards Alliance, "Zigbee Specification",
-              CSA Document 05-3474-23 (Revision R23.1), July 2024,
-              <https://csa-iot.org/wp-content/uploads/2024/07/docs-
-              05-3474-23-csg-zigbee-specificationR23.1.pdf>.
+   [ZigbeeR232]
+              Connectivity Standards Alliance, "Zigbee Specification",
+              CSA Document 05-3474-23 (Revision R23.2), 10 November
+              2025, <https://csa-iot.org/wp-content/uploads/2025/11/
+              docs-06-3474-23-csg-zigbee-specificationR23.2_clean.pdf>.
 
 9.2.  Informative References
 
