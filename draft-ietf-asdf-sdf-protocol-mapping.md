@@ -48,28 +48,28 @@ normative:
   RFC8610: cddl
   RFC9880: sdf
   RFC9944: scim-devices
-  BLE53:
-    title: "Bluetooth Core Specification Version 5.3"
+  BLE70:
+    title: "Bluetooth Core Specification Version 7.0"
     author:
       org: Bluetooth SIG
-    date: 2021-07-13
-    target: https://www.bluetooth.com/specifications/specs/core-specification-5-3/
-  ZigbeeR231:
+    date: 2026-11-02
+    target: https://www.bluetooth.com/specifications/specs/core-specification-7-0/
+  ZigbeeR232:
     title: "Zigbee Specification"
     author:
       org: Connectivity Standards Alliance
-    date: 2024-07
+    date: 2025-11-10
     seriesinfo:
-      CSA: Document 05-3474-23 (Revision R23.1)
-    target: https://csa-iot.org/wp-content/uploads/2024/07/docs-05-3474-23-csg-zigbee-specificationR23.1.pdf
-  ZCL7:
+      CSA: Document 05-3474-23 (Revision R23.2)
+    target: https://csa-iot.org/wp-content/uploads/2025/11/docs-06-3474-23-csg-zigbee-specificationR23.2_clean.pdf
+  ZCL8:
     title: "Zigbee Cluster Library Specification"
     author:
       org: Connectivity Standards Alliance
-    date: 2018-02
+    date: 2019-12
     seriesinfo:
-      CSA: Document 07-5123 (Revision 7)
-    target: https://csa-iot.org/wp-content/uploads/2022/01/07-5123-07-zigbeeclusterlibrary_revision_7-1.pdf
+      CSA: Document 07-5123 (Revision 8)
+    target: https://csa-iot.org/wp-content/uploads/2022/01/07-5123-08-Zigbee-Cluster-Library-1.pdf
 
 ...
 
@@ -98,7 +98,7 @@ access the device. Moreover, such a mechanism
 needs to be extensible for enabling implementers to provide novel SDF protocol
 mappings to expand the SDF ecosystem. SDF protocol mappings may target a variety
 of protocols spanning from non-IP protocols commonly used in IoT environments,
-such as {{BLE53}} and {{ZigbeeR231}}, to IP-based protocols such as HTTP
+such as {{BLE70}} and {{ZigbeeR232}}, to IP-based protocols such as HTTP
 {{?RFC9110}} and CoAP {{?RFC7252}}. This document provides the required
 mechanism by defining:
 
@@ -471,7 +471,7 @@ This section defines the protocol mappings registered by this document.
 ## BLE {#ble-pm}
 
 The BLE protocol mapping allows SDF models to specify how properties and events
-should be accessed using Bluetooth Low Energy (BLE) protocol {{BLE53}}. The
+should be accessed using Bluetooth Low Energy (BLE) protocol {{BLE70}}. The
 mapping includes details such as service IDs and characteristic IDs that are
 used to access the corresponding SDF affordances.
 
@@ -591,7 +591,7 @@ Here is an example of an `isPresent` event using BLE advertisements:
 ## Zigbee {#zigbee-pm}
 
 The Zigbee protocol mapping allows SDF models to specify how properties,
-actions, and events should be accessed using the Zigbee protocol {{ZigbeeR231}}.
+actions, and events should be accessed using the Zigbee protocol {{ZigbeeR232}}.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.
 
@@ -610,8 +610,8 @@ Where:
 - `endpointID` is the Zigbee endpoint ID that corresponds to the SDF property.
 - `clusterID` is the Zigbee cluster ID that corresponds to the SDF property.
 - `attributeID` is the Zigbee attribute ID that corresponds to the SDF property.
-- `attributeType` is the Zigbee data type of the attribute, as defined by the Zigbee Cluster Library {{ZCL7}}.
-- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{ZigbeeR231}}.
+- `attributeType` is the Zigbee data type of the attribute, as defined by the Zigbee Cluster Library {{ZCL8}}.
+- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{ZigbeeR232}}.
 - `manufacturerCode` is the Zigbee manufacturer code of the attribute (optional).
 
 For example, a Zigbee protocol mapping for a temperature property may look as
@@ -680,7 +680,7 @@ Where:
 - `reportableChange` is the minimum change to the attribute value that triggers
   a report (optional). It only applies when `type` is `"attribute_reporting"`
   and to attributes whose `attributeType` is one of the "analog" data types
-  defined by the Zigbee Cluster Library {{ZCL7}} (e.g., unsigned
+  defined by the Zigbee Cluster Library {{ZCL8}} (e.g., unsigned
   and signed integers, floating point numbers), as opposed to "discrete" data types
   (e.g., booleans, enumerations, bitmaps), for which reporting a minimum
   change is not meaningful. The value is interpreted in the same Zigbee data
