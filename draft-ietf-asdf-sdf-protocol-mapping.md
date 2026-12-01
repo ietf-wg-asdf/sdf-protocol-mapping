@@ -10,7 +10,7 @@ date:
 consensus: true
 v: 3
 area: "Applications and Real-Time"
-workgroup: "A Semantic Definition Format for Data and Interactions of Things"
+workgroup: "ASDF"
 keyword:
  - IoT
 venue:
@@ -48,28 +48,28 @@ normative:
   RFC8610: cddl
   RFC9880: sdf
   RFC9944: scim-devices
-  BLE53:
-    title: "Bluetooth Core Specification Version 5.3"
+  BLE70:
+    title: "Bluetooth Core Specification Version 7.0"
     author:
       org: Bluetooth SIG
-    date: 2021-07-13
-    target: https://www.bluetooth.com/specifications/specs/core-specification-5-3/
-  Zigbee30:
+    date: 2026-11-02
+    target: https://www.bluetooth.com/specifications/specs/core-specification-7-0/
+  ZigbeeR232:
     title: "Zigbee Specification"
     author:
       org: Connectivity Standards Alliance
-    date: 2024-07
+    date: 2025-11-10
     seriesinfo:
-      CSA: Document 05-3474-23 (Revision R23.1)
-    target: https://csa-iot.org/wp-content/uploads/2024/07/docs-05-3474-23-csg-zigbee-specificationR23.1.pdf
-  ZCL7:
+      CSA: Document 05-3474-23 (Revision R23.2)
+    target: https://csa-iot.org/wp-content/uploads/2025/11/docs-06-3474-23-csg-zigbee-specificationR23.2_clean.pdf
+  ZCL8:
     title: "Zigbee Cluster Library Specification"
     author:
       org: Connectivity Standards Alliance
-    date: 2018-02
+    date: 2019-12
     seriesinfo:
-      CSA: Document 07-5123 (Revision 7)
-    target: https://csa-iot.org/wp-content/uploads/2022/01/07-5123-07-zigbeeclusterlibrary_revision_7-1.pdf
+      CSA: Document 07-5123 (Revision 8)
+    target: https://csa-iot.org/wp-content/uploads/2022/01/07-5123-08-Zigbee-Cluster-Library-1.pdf
 
 ...
 
@@ -98,7 +98,7 @@ access the device. Moreover, such a mechanism
 needs to be extensible for enabling implementers to provide novel SDF protocol
 mappings to expand the SDF ecosystem. SDF protocol mappings may target a variety
 of protocols spanning from non-IP protocols commonly used in IoT environments,
-such as {{BLE53}} and {{Zigbee30}}, to IP-based protocols such as HTTP
+such as {{BLE70}} and {{ZigbeeR232}}, to IP-based protocols such as HTTP
 {{?RFC9110}} and CoAP {{?RFC7252}}. This document provides the required
 mechanism by defining:
 
@@ -143,6 +143,10 @@ Protocol-specific attributes are embedded within this object, keyed by a
 protocol name registered in the IANA "SDF Protocol Mapping" registry
 ({{iana-prot-map}}), e.g., "ble" or "zigbee".
 
+An implementation SHOULD ignore mappings for protocols it does not recognize or support.
+A device can expose the same affordance over multiple protocols, each with its own protocol-specific mapping.
+Selection among supported protocol mappings is implementation-specific.
+
 ~~~ aasvg
 sdfProperty / sdfAction / sdfEvent
   |
@@ -159,6 +163,8 @@ sdfProperty / sdfAction / sdfEvent
             +-----> ...
 ~~~
 {: #protmap title="SDF Protocol Mapping Structure"}
+
+Value encoding, scaling, and unit conversion are outside the scope of this document; the encoding can optionally be identified using the `contentFormat` quality defined in {{Section 4.7 of -sdf}}.
 
 ## SDF Extension Points
 
@@ -184,7 +190,7 @@ rule of {{Appendix A of -sdf}} is used to add protocol mapping to
 ~~~
 {: #sdf-prop-ext title="SDF Property Extension Point for Protocol Mapping"}
 
-The `property-protocol-map` generic ({{sdf-prop-ext}}) captures the common
+The generic `property-protocol-map` ({{sdf-prop-ext}}) captures the common
 structure of property protocol mappings. The `name` parameter is the protocol
 name and `props` is the protocol-specific map of attributes. A protocol can
 provide either:
@@ -200,7 +206,7 @@ To extend `$$SDF-PROPERTY-PROTOCOL-MAP` for a new protocol (e.g.,
 "new-protocol"), implementers MUST use the `property-protocol-map` generic with
 the protocol name and a map type defining the protocol-specific attributes.
 
-It is to be noted that the protocol `name` (e.g., "new-protocol") MUST be
+The protocol `name` (e.g., "new-protocol") MUST be
 registered in the IANA registry defined in {{iana-prot-map}}.
 
 For a fictitious "new-protocol" that uses the same attributes for both read
@@ -368,7 +374,7 @@ rule of {{Appendix A of -sdf}} is used to add protocol mapping to
 {: #sdf-event-ext title="SDF Event Extension Point for Protocol Mapping"}
 
 Events follow the same simple pattern as actions. To extend
-`$$SDF-EVENT-PROTOCOL-MAP` for a new protocol, implementers add a group entry
+`$$SDF-EVENT-PROTOCOL-MAP` for a new protocol, implementers MUST add a group entry
 that maps the protocol name to the protocol-specific attributes. For example, an
 extension for a fictitious "new-protocol" could be defined as:
 
@@ -402,7 +408,7 @@ An SDF model using this extension could look like:
 
 ## Reusing Protocol Mappings {#reuse}
 
-Affordances often share most of their protocol mapping, e.g. when several Zigbee
+Affordances often share most of their protocol mapping, e.g., when several Zigbee
 attributes are reached through the same endpoint and application profile. The
 `sdfRef` quality ({{Section 4.4 of -sdf}}) can then be used to base one affordance
 definition on another and patch only the differing protocol attributes; a `null`
@@ -453,6 +459,9 @@ For example, with two Zigbee attributes on the same endpoint and profile:
 ~~~
 {: post="fold" #reuse-json-example title="Reusing a Protocol Mapping via sdfRef"}
 
+The JSON example above uses the decimal equivalents of the Zigbee hexadecimal
+identifiers: `1026` for cluster ID `0x0402` and `260` for profile ID `0x0104`.
+
 `humidity` adds a `minimum` of its own and restates only the two Zigbee attributes
 that differ, `clusterID` and `attributeType`; `endpointID`, `profileID`, and
 `attributeID` come from the base. Adding `"profileID": null` there would drop the
@@ -471,7 +480,7 @@ This section defines the protocol mappings registered by this document.
 ## BLE {#ble-pm}
 
 The BLE protocol mapping allows SDF models to specify how properties and events
-should be accessed using Bluetooth Low Energy (BLE) protocol {{BLE53}}. The
+should be accessed using Bluetooth Low Energy (BLE) protocol {{BLE70}}. The
 mapping includes details such as service IDs and characteristic IDs that are
 used to access the corresponding SDF affordances.
 
@@ -591,7 +600,7 @@ Here is an example of an `isPresent` event using BLE advertisements:
 ## Zigbee {#zigbee-pm}
 
 The Zigbee protocol mapping allows SDF models to specify how properties,
-actions, and events should be accessed using the Zigbee protocol {{Zigbee30}}.
+actions, and events should be accessed using the Zigbee protocol {{ZigbeeR232}}.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.
 
@@ -610,8 +619,8 @@ Where:
 - `endpointID` is the Zigbee endpoint ID that corresponds to the SDF property.
 - `clusterID` is the Zigbee cluster ID that corresponds to the SDF property.
 - `attributeID` is the Zigbee attribute ID that corresponds to the SDF property.
-- `attributeType` is the Zigbee data type of the attribute, as defined by the Zigbee Cluster Library {{ZCL7}}.
-- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{Zigbee30}}.
+- `attributeType` is the Zigbee data type of the attribute, as defined by the Zigbee Cluster Library {{ZCL8}}.
+- `profileID` is the Zigbee application profile ID (optional). If not provided, it defaults to the Home Automation profile (0x0104), which is the default application profile defined in {{ZigbeeR232}}.
 - `manufacturerCode` is the Zigbee manufacturer code of the attribute (optional).
 
 For example, a Zigbee protocol mapping for a temperature property may look as
@@ -663,8 +672,10 @@ Where:
     command.
 - `endpointID`, `clusterID`, `attributeID`, `attributeType`, `profileID`, and
   `manufacturerCode` have the same meaning as described for `sdfProperty` in
-  {{zigmap1}}. These fields are present when `type` is `"attribute_reporting"`
-  or `"write_event"`, and MUST be absent when `type` is `"connection_events"`.
+  {{zigmap1}}. When `type` is `"attribute_reporting"` or `"write_event"`,
+  `endpointID`, `clusterID`, `attributeID`, and `attributeType` MUST be present;
+  `profileID` and `manufacturerCode` are optional. All six fields MUST be
+  absent when `type` is `"connection_events"`.
 - For `"cluster_command"`, `endpointID` identifies the originating Zigbee end
   device's source endpoint, `clusterID` identifies the cluster, and `commandID`
   identifies the cluster-specific command. `direction` identifies the ZCL
@@ -680,7 +691,7 @@ Where:
 - `reportableChange` is the minimum change to the attribute value that triggers
   a report (optional). It only applies when `type` is `"attribute_reporting"`
   and to attributes whose `attributeType` is one of the "analog" data types
-  defined by the Zigbee Cluster Library {{ZCL7}} (e.g., unsigned
+  defined by the Zigbee Cluster Library {{ZCL8}} (e.g., unsigned
   and signed integers, floating point numbers), as opposed to "discrete" data types
   (e.g., booleans, enumerations, bitmaps), for which reporting a minimum
   change is not meaningful. The value is interpreted in the same Zigbee data
@@ -794,9 +805,9 @@ For example, a Zigbee protocol mapping to set a temperature:
 
 While SDF provides a way to describe a device class and SCIM defines a device
 instance, a method is needed to associate a mapping between an instance of a
-device and its associated SDF models. To accomplish so, this document defines
-a SCIM extension that can be used in conjunction with
-{{-scim-devices}} in {{scim-sdf-extension-schema}}. Implementation
+device and its associated SDF models. To accomplish this, this document defines
+a SCIM extension ({{scim-sdf-extension-schema}}) that can be used in conjunction
+with {{-scim-devices}}. Implementation
 of this SCIM extension is OPTIONAL and independent of the protocol mapping
 functionality defined in the rest of this document. The SCIM schema attributes
 used here are described in Section 7 of {{!RFC7643}}.
@@ -885,14 +896,31 @@ Licensing: Proprietary
 
 # Security Considerations
 
-The security considerations of {{-sdf}} apply to this document as well.
+The security considerations in {{Section 8 of -sdf}} apply to this document as well.
+When the SCIM SDF extension is used, the considerations in {{Section 8 of -scim-devices}} also
+apply.
 
 Each protocol mapped using this mechanism has its own security model.
 The protocol mapping mechanism defined in this document does not provide
 additional security beyond what is offered by the underlying protocols.
-Implementations MUST ensure that appropriate protocol-level security
-mechanisms are employed when accessing affordances through the mapped
-protocol operations.
+
+A tampered or untrusted SDF model can direct a gateway to read or write
+unintended attributes or send unintended commands.
+The model checks in {{Section 8 of -sdf}} apply before acting on a protocol mapping.
+
+The `sdf` URIs in a SCIM device object may refer to untrusted resources.
+Dereferencing them can expose local files or internal services, disclose
+credentials, or exhaust resources. Model retrieval policies need to apply to
+these URIs and any redirects. SCIM credentials need to be withheld unless
+separately authorized for the retrieval destination.
+
+SDF model references in a SCIM device object can reveal device type and
+capabilities.
+These device-to-model associations need the access protections described in {{Section 8 of -scim-devices}}.
+
+BLE advertisements and BLE or Zigbee `connection_events` can reveal device
+presence and, through correlation over time, users' locations or activities.
+Deployments need to control access to gateway presence notifications and limit retention of stored observations.
 
 # IANA Considerations
 
@@ -908,7 +936,7 @@ the "Semantic Definition Format (SDF)" registry group {{!IANA.sdf}}, with the fo
 - Protocol map name, as per `sdfProtocolMap`
 - Protocol name
 - Description
-- Reference of the specification describing the protocol mapping.
+- Reference to the specification describing the protocol mapping.
 
 The registration policy for this registry is "Specification Required" as
 defined in Section 4.6 of {{!RFC8126}}. Protocol names used as keys in the
@@ -934,7 +962,7 @@ requirements, and that the protocol map name is appropriately named and
 unlikely to cause confusion.
 
 The registrant of an existing entry may request updates to that entry, subject to the same expert review.
-They should verify that updates preserve backward compatibility with deployed implementations, or if breaking changes are necessary, consider whether a new registry entry is more appropriate.
+The designated expert(s) should verify that updates preserve backward compatibility with deployed implementations, or if breaking changes are necessary, consider whether a new registry entry is more appropriate.
 
 The following protocol mappings are described in this document:
 
@@ -946,7 +974,7 @@ The following protocol mappings are described in this document:
 
 ## SCIM Device Schema SDF Extension
 
-IANA is requested to create the following extension in the "SCIM
+IANA is requested to register the following extension in the "SCIM
 Server-Related Schema URIs" registry, within the "System for Cross-domain
 Identity Management (SCIM) Schema URIs" registry group {{!IANA.scim}}, as
 described in {{scim-sdf-extension}}:
@@ -1001,10 +1029,21 @@ The following non-normative model is provided for convenience of the implementer
    title="OpenAPI model for Zigbee"
 }
 
+## RFC Editor Note
+{:removeinrfc="true"}
+
+For all three OpenAPI models (`ProtocolMap.yaml`, `ProtocolMap-BLE.yaml`, and
+`ProtocolMap-Zigbee.yaml`), please set `info.version` to `1.0.0`, change
+`externalDocs.description` to `SDF Protocol Mapping`, and replace
+`externalDocs.url` with `https://www.rfc-editor.org/rfc/rfcXXXX.html`, where
+`XXXX` is the assigned RFC number.
+
 # Acknowledgements
 {:numbered="false"}
 
-This document relies on SDF models described in {{-sdf}}, as such, we are grateful to the authors of this document for putting their time and effort into defining SDF in depth, allowing us to make use of it.
+This document relies on SDF models described in {{-sdf}}; as such, we are
+grateful to the authors of that document for putting their time and effort
+into defining SDF in depth, allowing us to make use of it.
 The authors are grateful to Carsten Bormann, Jan Romann, Ari Keränen, and Eliot Lear
 for their reviews and contributions to this document,
 in particular Jan Romann for his help with the CDDL definitions ({{sdf-protocol-map-cddl}})
