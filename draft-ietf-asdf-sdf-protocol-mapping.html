@@ -1796,15 +1796,17 @@ where it does not declare an affordance of any <code>sdfObject</code>.<a href="#
 <a href="#name-reusing-a-protocol-mapping-" class="selfRef">Reusing a Protocol Mapping via sdfRef</a>
           </figcaption></figure>
 </div>
-<p id="section-3.2-4"><code>humidity</code> adds a <code>minimum</code> of its own and restates only the two Zigbee attributes
+<p id="section-3.2-4">The JSON example above uses the decimal equivalents of the Zigbee hexadecimal
+identifiers: <code>1026</code> for cluster ID <code>0x0402</code> and <code>260</code> for profile ID <code>0x0104</code>.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-5"><code>humidity</code> adds a <code>minimum</code> of its own and restates only the two Zigbee attributes
 that differ, <code>clusterID</code> and <code>attributeType</code>; <code>endpointID</code>, <code>profileID</code>, and
 <code>attributeID</code> come from the base. Adding <code>"profileID": null</code> there would drop the
-profile instead of inheriting it.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2-5">The CDDL here describes resolved models (<span><a href="https://rfc-editor.org/rfc/rfc9880#section-4.4.1" class="relref">Section 4.4.1</a> of [<a href="#RFC9880" class="cite xref">RFC9880</a>]</span>) and does not admit
+profile instead of inheriting it.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2-6">The CDDL here describes resolved models (<span><a href="https://rfc-editor.org/rfc/rfc9880#section-4.4.1" class="relref">Section 4.4.1</a> of [<a href="#RFC9880" class="cite xref">RFC9880</a>]</span>) and does not admit
 <code>sdfRef</code> inside the protocol-specific attribute maps. A definition supplying only the
 differing attributes therefore conforms to this specification only once <code>sdfRef</code> has
 been resolved. The referenced definition remains part of the resolved model, so it has
-to carry a complete and valid protocol mapping.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+to carry a complete and valid protocol mapping.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
