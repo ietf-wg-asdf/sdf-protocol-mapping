@@ -1363,10 +1363,13 @@ affordance definition (<code>sdfProperty</code>, <code>sdfAction</code>, or <cod
 Protocol-specific attributes are embedded within this object, keyed by a
 protocol name registered in the IANA "SDF Protocol Mapping" registry
 (<a href="#iana-prot-map" class="auto internal xref">Section 8.1</a>), e.g., "ble" or "zigbee".<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">An implementation <span class="bcp14">SHOULD</span> ignore mappings for protocols it does not recognize or support.
+A device can expose the same affordance over multiple protocols, each with its own protocol-specific mapping.
+Selection among supported protocol mappings is implementation-specific.<a href="#section-3-3" class="pilcrow">¶</a></p>
 <span id="name-sdf-protocol-mapping-structu"></span><div id="protmap">
 <figure id="figure-1">
-        <div id="section-3-3.1">
-          <div class="alignLeft art-svg artwork" id="section-3-3.1.1">
+        <div id="section-3-4.1">
+          <div class="alignLeft art-svg artwork" id="section-3-4.1.1">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="240" width="400" viewBox="0 0 400 240" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
               <path d="M 24,48 L 24,64" fill="none" stroke="black"></path>
               <path d="M 104,80 L 104,224" fill="none" stroke="black"></path>
@@ -1399,7 +1402,7 @@ protocol name registered in the IANA "SDF Protocol Mapping" registry
                 <text x="368" y="196">mapping</text>
                 <text x="176" y="228">...</text>
               </g>
-            </svg><a href="#section-3-3.1.1" class="pilcrow">¶</a>
+            </svg><a href="#section-3-4.1.1" class="pilcrow">¶</a>
 </div>
 </div>
 <figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
@@ -2806,7 +2809,7 @@ zigbee-action-map = {
 <p id="appendix-B-1">The following non-normative model is provided for convenience of the implementer.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <span id="name-openapi-model"></span><div id="protocolmapmodel">
 <figure id="figure-22">
-        <div class="lang-yaml sourcecode" id="appendix-B-2.1">
+        <div class="breakable lang-yaml sourcecode" id="appendix-B-2.1">
 <pre>&lt;CODE BEGINS&gt; file "ProtocolMap.yaml"
 
 =============== NOTE: '\' line wrapping per RFC 8792 ================
@@ -2831,31 +2834,39 @@ components:
       type: object
       properties:
         sdfProtocolMap:
-          oneOf:
-            - $ref: './ProtocolMap-BLE.yaml#/components/schemas/\
-                                             ProtocolMap-BLE-Propmap'
-            - $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
-                                          ProtocolMap-Zigbee-Propmap'
+          type: object
+          properties:
+            ble:
+              $ref: './ProtocolMap-BLE.yaml#/components/schemas/\
+                              ProtocolMap-BLE-Propmap/properties/ble'
+            zigbee:
+              $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
+                        ProtocolMap-Zigbee-Propmap/properties/zigbee'
 
 ## Protocol Map for an event
     ProtocolMap-Event:
       type: object
       properties:
         sdfProtocolMap:
-          oneOf:
-            - $ref: './ProtocolMap-BLE.yaml#/components/schemas/\
-                                               ProtocolMap-BLE-Event'
-            - $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
-                                            ProtocolMap-Zigbee-Event'
+          type: object
+          properties:
+            ble:
+              $ref: './ProtocolMap-BLE.yaml#/components/schemas/\
+                                ProtocolMap-BLE-Event/properties/ble'
+            zigbee:
+              $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
+                          ProtocolMap-Zigbee-Event/properties/zigbee'
 
 ## Protocol Map for an action
     ProtocolMap-Action:
       type: object
       properties:
         sdfProtocolMap:
-          oneOf:
-            - $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
-                                           ProtocolMap-Zigbee-Action'
+          type: object
+          properties:
+            zigbee:
+              $ref: './ProtocolMap-Zigbee.yaml#/components/schemas/\
+                         ProtocolMap-Zigbee-Action/properties/zigbee'
 
 
 &lt;CODE ENDS&gt;</pre>
