@@ -2149,8 +2149,10 @@ command.<a href="#section-4.2.2-4.1.2.4.1" class="pilcrow">¶</a></p>
             <li class="normal" id="section-4.2.2-4.2">
               <p id="section-4.2.2-4.2.1"><code>endpointID</code>, <code>clusterID</code>, <code>attributeID</code>, <code>attributeType</code>, <code>profileID</code>, and
 <code>manufacturerCode</code> have the same meaning as described for <code>sdfProperty</code> in
-<a href="#zigmap1" class="auto internal xref">Figure 17</a>. These fields are present when <code>type</code> is <code>"attribute_reporting"</code>
-or <code>"write_event"</code>, and <span class="bcp14">MUST</span> be absent when <code>type</code> is <code>"connection_events"</code>.<a href="#section-4.2.2-4.2.1" class="pilcrow">¶</a></p>
+<a href="#zigmap1" class="auto internal xref">Figure 17</a>. When <code>type</code> is <code>"attribute_reporting"</code> or <code>"write_event"</code>,
+<code>endpointID</code>, <code>clusterID</code>, <code>attributeID</code>, and <code>attributeType</code> <span class="bcp14">MUST</span> be present;
+<code>profileID</code> and <code>manufacturerCode</code> are optional. All six fields <span class="bcp14">MUST</span> be
+absent when <code>type</code> is <code>"connection_events"</code>.<a href="#section-4.2.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.2.2-4.3">
               <p id="section-4.2.2-4.3.1">For <code>"cluster_command"</code>, <code>endpointID</code> identifies the originating Zigbee end
