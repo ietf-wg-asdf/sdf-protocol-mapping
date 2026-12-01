@@ -1311,7 +1311,7 @@ mechanism by defining:<a href="#section-1-1" class="pilcrow">¶</a></p>
 <li class="normal" id="section-1-2.1">
           <p id="section-1-2.1.1">The <code>sdfProtocolMap</code> quality, which allows SDF models to include
 protocol-specific mapping information attached to the protocol-agnostic
-definitions, see <a href="#sdf-pm" class="auto internal xref">Section 3</a>. An <code>sdfProtocolMap</code> <span class="bcp14">MAY</span> be applied to an SDF
+definitions, see <a href="#sdf-pm" class="auto internal xref">Section 3</a>. An <code>sdfProtocolMap</code> can be applied to an SDF
 affordance, be it an <code>sdfProperty</code>, <code>sdfEvent</code> or <code>sdfAction</code>. The mapping
 enables use cases such as application gateways or multi-protocol gateways that
 translate between different IoT protocols, automated generation of
@@ -1420,7 +1420,7 @@ through the extension points defined in the formal syntax of <span><a href="http
 via the corresponding CDDL group socket. The contents of the
 <code>sdfProtocolMap</code> object are in turn extensible through a
 protocol-mapping-specific group socket.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">A protocol <span class="bcp14">MAY</span> choose to extend only the affordance types that are applicable to
+<p id="section-3.1-2">A protocol can choose to extend only the affordance types that are applicable to
 it. For example, the BLE protocol mapping defines extensions for properties and
 events but not for actions.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 <div id="property-extension">
@@ -2330,7 +2330,7 @@ zigbee-action-map = {
 <p id="section-5-1">While SDF provides a way to describe a device class and SCIM defines a device
 instance, a method is needed to associate a mapping between an instance of a
 device and its associated SDF models. To accomplish this, this document defines
-a SCIM extension (<a href="#scim-sdf-extension-schema" class="auto internal xref">Figure 20</a>) that <span class="bcp14">MAY</span> be used in conjunction
+a SCIM extension (<a href="#scim-sdf-extension-schema" class="auto internal xref">Figure 20</a>) that can be used in conjunction
 with <span>[<a href="#RFC9944" class="cite xref">RFC9944</a>]</span>. Implementation
 of this SCIM extension is <span class="bcp14">OPTIONAL</span> and independent of the protocol mapping
 functionality defined in the rest of this document. The SCIM schema attributes

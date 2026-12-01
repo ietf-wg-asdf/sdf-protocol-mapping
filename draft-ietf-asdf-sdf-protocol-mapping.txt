@@ -129,7 +129,7 @@ Table of Contents
 
    *  The sdfProtocolMap quality, which allows SDF models to include
       protocol-specific mapping information attached to the protocol-
-      agnostic definitions, see Section 3.  An sdfProtocolMap MAY be
+      agnostic definitions, see Section 3.  An sdfProtocolMap can be
       applied to an SDF affordance, be it an sdfProperty, sdfEvent or
       sdfAction.  The mapping enables use cases such as application
       gateways or multi-protocol gateways that translate between
@@ -211,7 +211,7 @@ Table of Contents
    socket.  The contents of the sdfProtocolMap object are in turn
    extensible through a protocol-mapping-specific group socket.
 
-   A protocol MAY choose to extend only the affordance types that are
+   A protocol can choose to extend only the affordance types that are
    applicable to it.  For example, the BLE protocol mapping defines
    extensions for properties and events but not for actions.
 
@@ -958,7 +958,7 @@ Table of Contents
    While SDF provides a way to describe a device class and SCIM defines
    a device instance, a method is needed to associate a mapping between
    an instance of a device and its associated SDF models.  To accomplish
-   this, this document defines a SCIM extension (Figure 20) that MAY be
+   this, this document defines a SCIM extension (Figure 20) that can be
    used in conjunction with [RFC9944].  Implementation of this SCIM
    extension is OPTIONAL and independent of the protocol mapping
    functionality defined in the rest of this document.  The SCIM schema
