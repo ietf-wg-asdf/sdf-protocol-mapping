@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-24T07:45:01.758176+00:00",
+  "timestamp": "2026-12-01T13:18:51.915036+00:00",
   "repo": "ietf-wg-asdf/sdf-protocol-mapping",
   "labels": [
     {
@@ -626,7 +626,7 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n131           gateways or multi-protocol gateways that translate between\n132           different IoT protocols, automated generation of protocol-specific\n133           implementations from SDF models, and interoperability across\n~~~\nThe introduction states that the mapping enables gateways that translate between protocols. The mappings tell a gateway where a value lives, but not how to convert between the protocol encoding and the SDF data qualities. For example, in Figure 14, the SDF property is a number with unit \"Cel\", while the Zigbee Temperature Measurement MeasuredValue (attributeType 41, int16) is in hundredths of a degree. Similarly, the BLE Temperature Measurement characteristic uses a flags byte plus an IEEE-11073 FLOAT.\n\nPlease state explicitly whether value encoding, scaling, and units conversion are out of scope, and, if so, where an implementer is expected to get that information.\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:06Z",
-      "updatedAt": "2026-11-17T00:21:06Z",
+      "updatedAt": "2026-11-30T22:01:49Z",
       "closedAt": null,
       "comments": []
     },
@@ -786,7 +786,7 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n1149       [BLE53]    Bluetooth SIG, \"Bluetooth Core Specification Version 5.3\",\n...\n1196       [ZCL7]     Connectivity Standards Alliance, \"Zigbee Cluster Library\n1197                  Specification\", CSA Document 07-5123 (Revision 7),\n...\n1201       [Zigbee30] Connectivity Standards Alliance, \"Zigbee Specification\",\n1202                  CSA Document 05-3474-23 (Revision R23.1), July 2024,\n~~~\nIs there a reason for referencing these particular versions rather than the latest ones (e.g., Bluetooth 6.3, ZCL Revision 8)? Also, the [Zigbee30] label suggests Zigbee 3.0, but the reference is to the Zigbee PRO R23.1 specification. Consider a label that aligns with the reference.\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:20Z",
-      "updatedAt": "2026-11-18T01:01:27Z",
+      "updatedAt": "2026-11-30T23:58:24Z",
       "closedAt": null,
       "comments": [
         {
@@ -795,6 +795,13 @@
           "body": "When we initially wrote the NIPC draft, these were our references. We can update it to the latest versions, but it will also work with the older ones. Does it make sense to update them, given that there will be newer ones that will make these references out of date?\n\nI will fix the `[Zigbee30]` label.",
           "createdAt": "2026-11-18T01:01:27Z",
           "updatedAt": "2026-11-18T01:01:27Z"
+        },
+        {
+          "author": "eckelcu",
+          "authorAssociation": "NONE",
+          "body": "I think it makes sense to update the references as part of updating the draft. I would not suggest an update to the draft to make updates to references only.",
+          "createdAt": "2026-11-30T23:58:24Z",
+          "updatedAt": "2026-11-30T23:58:24Z"
         }
       ]
     },
@@ -830,7 +837,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32DhA",
       "title": "Workgroup name in the document header",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/68",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -840,8 +847,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n2       A Semantic Definition Format for Data and Interactions of ThingsR. Mohan\n~~~\nThe workgroup name collides with the first author's name in the first-page header. Upon checking with the RFC editor, the recommendation is that the WG name be replaced with its abbreviation in the XML file:\n\nCURRENT:\n\n~~~ \n<workgroup>A Semantic Definition Format for Data and Interactions of Things</workgroup>\n~~~\nPROPOSED:\n\n~~~ \n<workgroup>ASDF</workgroup>\n~~~\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:26Z",
-      "updatedAt": "2026-11-17T00:21:26Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:18Z",
+      "closedAt": "2026-11-30T23:06:18Z",
       "comments": []
     },
     {
@@ -849,7 +856,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32FVA",
       "title": "generic or template",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/69",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -859,8 +866,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n225        The property-protocol-map generic (Figure 2) captures the common\n~~~\nThis wording sounds a bit odd. Consider:\n\ns/The property-protocol-map generic/The property-protocol-map template\n\nor\n\ns/The property-protocol-map generic/The generic property-protocol-map\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:28Z",
-      "updatedAt": "2026-11-17T00:26:14Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:20Z",
+      "closedAt": "2026-11-30T23:06:20Z",
       "comments": [
         {
           "author": "rohitmohan96",
@@ -876,7 +883,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32HBA",
       "title": "Wordy phrasing",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/70",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -886,8 +893,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n244        It is to be noted that the protocol name (e.g., \"new-protocol\") MUST\n245        be registered in the IANA registry defined in [Section 8.1](https://www.ietf.org/archive/id/draft-ietf-asdf-sdf-protocol-mapping-12.html#section-8.1)\n~~~\ns/It is to be noted that the/The\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:30Z",
-      "updatedAt": "2026-11-17T00:21:30Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:22Z",
+      "closedAt": "2026-11-30T23:06:22Z",
       "comments": []
     },
     {
@@ -895,7 +902,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32IcQ",
       "title": "Comma after \"e.g.\"",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/71",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -905,8 +912,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n453        Affordances often share most of their protocol mapping, e.g. when\n~~~\ns/e.g./e.g.,\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:32Z",
-      "updatedAt": "2026-11-17T00:21:32Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:24Z",
+      "closedAt": "2026-11-30T23:06:24Z",
       "comments": []
     },
     {
@@ -914,7 +921,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32Kng",
       "title": "SCIM section readability",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/72",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -924,8 +931,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\nCURRENT:\n\n~~~ \n939        an instance of a device and its associated SDF models.  To accomplish\n940        so, this document defines a SCIM extension that MAY be used in\n941        conjunction with [RFC9944] in Figure 20.  Implementation of this SCIM\n~~~\nPROPOSED:\n\n~~~ \n939        an instance of a device and its associated SDF models.  To accomplish\n940        this, this document defines a SCIM extension (Figure 20) that can be\n941        used in conjunction with [RFC9944].  Implementation of this SCIM\n~~~\nNote that the change from \"MAY\" to \"can\" is covered in the \"BCP 14 keywords\" comment.\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:34Z",
-      "updatedAt": "2026-11-17T00:21:34Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:25Z",
+      "closedAt": "2026-11-30T23:06:25Z",
       "comments": []
     },
     {
@@ -933,7 +940,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32MtA",
       "title": "IANA wording",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/73",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -943,8 +950,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n1081       *  Reference of the specification describing the protocol mapping.\n~~~\ns/Reference of/Reference to\n\n~~~ \n1129       IANA is requested to create the following extension in the \"SCIM\n~~~\ns/create/register\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:36Z",
-      "updatedAt": "2026-11-17T00:21:36Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:27Z",
+      "closedAt": "2026-11-30T23:06:27Z",
       "comments": []
     },
     {
@@ -952,7 +959,7 @@
       "id": "I_kwDOPSJ9A88AAAABf32N_Q",
       "title": "Ambiguous \"this document\" in Acknowledgements",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/issues/74",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -962,8 +969,8 @@
       ],
       "body": "_Comment by @eckelcu_\n\n~~~ \n1756       This document relies on SDF models described in [RFC9880], as such,\n1757       we are grateful to the authors of this document for putting their\n~~~\ns/[RFC9880], as such,/[RFC9880]; as such,\n\ns/authors of this document/authors of that document\n\nSource: [AD evaluation of draft-ietf-asdf-sdf-protocol-mapping-12](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n",
       "createdAt": "2026-11-17T00:21:38Z",
-      "updatedAt": "2026-11-17T00:21:38Z",
-      "closedAt": null,
+      "updatedAt": "2026-11-30T23:06:29Z",
+      "closedAt": "2026-11-30T23:06:29Z",
       "comments": []
     }
   ],
@@ -3348,24 +3355,26 @@
       "id": "PR_kwDOPSJ9A88AAAABPred5A",
       "title": "Addressed AD nits",
       "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/pull/56",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "rohitmohan96",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Addresses the seven nits from the [AD evaluation](https://mailarchive.ietf.org/arch/msg/asdf/qVhETOXaYBLz3w3AhQvKb_V2wP4/).\n\n- Abbreviate the WG name to `ASDF` to prevent header overlap. Fixes #68.\n- Use \u201cThe generic property-protocol-map\u201d. Fixes #69.\n- Remove unnecessary introductory wording. Fixes #70.\n- Add the missing comma after \u201ce.g.\u201d. Fixes #71.\n- Improve the SCIM introduction and figure-reference placement. Fixes #72.\n- Correct IANA registration terminology. Fixes #73.\n- Clarify the acknowledgement of RFC 9880\u2019s authors and fix punctuation. Fixes #74.\n\nThe BCP 14 keyword changes are tracked separately in #57.\n\nCC @eckelcu",
       "createdAt": "2026-11-16T23:33:03Z",
-      "updatedAt": "2026-11-18T07:43:50Z",
+      "updatedAt": "2026-11-30T23:06:16Z",
       "baseRepository": "ietf-wg-asdf/sdf-protocol-mapping",
       "baseRefName": "main",
       "baseRefOid": "91ab26c2685911cff9dbce0fc225110fe0529faa",
       "headRepository": "ietf-wg-asdf/sdf-protocol-mapping",
       "headRefName": "ad-nits",
       "headRefOid": "24db1484998ae4e94da373dfcbcdae3ee56a78c9",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-11-30T23:06:16Z",
+      "mergedAt": "2026-11-30T23:06:16Z",
+      "mergedBy": "rohitmohan96",
+      "mergeCommit": {
+        "oid": "e4f2183a9931dc3a79aca452b279c14d2b288320"
+      },
       "comments": [],
       "reviews": [
         {
@@ -3379,6 +3388,19 @@
           "body": "All good on my side",
           "createdAt": "2026-11-18T07:43:50Z",
           "updatedAt": "2026-11-18T07:43:50Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOPSJ9A88AAAABbOfTdQ",
+          "commit": {
+            "abbreviatedOid": "24db148"
+          },
+          "author": "eckelcu",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "Thanks for addressing these.",
+          "createdAt": "2026-11-30T23:00:03Z",
+          "updatedAt": "2026-11-30T23:00:03Z",
           "comments": []
         }
       ]
@@ -3702,6 +3724,58 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 83,
+      "id": "PR_kwDOPSJ9A88AAAABTET3Tw",
+      "title": "Clarify scope of value encoding and conversion",
+      "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/pull/83",
+      "state": "OPEN",
+      "author": "rohitmohan96",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Clarify that value encoding, scaling, and unit conversion are outside this document\u2019s scope and that the encoding can optionally be identified using the SDF `contentFormat` quality.\n\nFixes #58\n",
+      "createdAt": "2026-11-30T22:01:47Z",
+      "updatedAt": "2026-11-30T22:01:48Z",
+      "baseRepository": "ietf-wg-asdf/sdf-protocol-mapping",
+      "baseRefName": "main",
+      "baseRefOid": "91ab26c2685911cff9dbce0fc225110fe0529faa",
+      "headRepository": "ietf-wg-asdf/sdf-protocol-mapping",
+      "headRefName": "ad-comment-58",
+      "headRefOid": "e90abb3a01ba0aadeae481573b4bb08bc04e2ae4",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 84,
+      "id": "PR_kwDOPSJ9A88AAAABTEWYrA",
+      "title": "Align Zigbee reference label with revision R23.1",
+      "url": "https://github.com/ietf-wg-asdf/sdf-protocol-mapping/pull/84",
+      "state": "OPEN",
+      "author": "rohitmohan96",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Rename the Zigbee reference label from `Zigbee30` to `ZigbeeR231` and update its citations to match the referenced revision R23.1 specification.\n\nFixes #66\n",
+      "createdAt": "2026-11-30T22:04:42Z",
+      "updatedAt": "2026-11-30T22:04:42Z",
+      "baseRepository": "ietf-wg-asdf/sdf-protocol-mapping",
+      "baseRefName": "main",
+      "baseRefOid": "91ab26c2685911cff9dbce0fc225110fe0529faa",
+      "headRepository": "ietf-wg-asdf/sdf-protocol-mapping",
+      "headRefName": "ad-comment-66",
+      "headRefOid": "e22ed3b16834b1eba6c6cf28fcb92014c90a7a6f",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
