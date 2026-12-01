@@ -2450,13 +2450,26 @@ to use this information as they see fit".<a href="#section-6-3" class="pilcrow">
       <h2 id="name-security-considerations">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-7-1">The security considerations of <span>[<a href="#RFC9880" class="cite xref">RFC9880</a>]</span> apply to this document as well.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">The security considerations in <span><a href="https://rfc-editor.org/rfc/rfc9880#section-8" class="relref">Section 8</a> of [<a href="#RFC9880" class="cite xref">RFC9880</a>]</span> apply to this document as well.
+When the SCIM SDF extension is used, the considerations in <span><a href="https://rfc-editor.org/rfc/rfc9944#section-8" class="relref">Section 8</a> of [<a href="#RFC9944" class="cite xref">RFC9944</a>]</span> also
+apply.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <p id="section-7-2">Each protocol mapped using this mechanism has its own security model.
 The protocol mapping mechanism defined in this document does not provide
-additional security beyond what is offered by the underlying protocols.
-Implementations <span class="bcp14">MUST</span> ensure that appropriate protocol-level security
-mechanisms are employed when accessing affordances through the mapped
-protocol operations.<a href="#section-7-2" class="pilcrow">¶</a></p>
+additional security beyond what is offered by the underlying protocols.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">A tampered or untrusted SDF model can direct a gateway to read or write
+unintended attributes or send unintended commands.
+The model checks in <span><a href="https://rfc-editor.org/rfc/rfc9880#section-8" class="relref">Section 8</a> of [<a href="#RFC9880" class="cite xref">RFC9880</a>]</span> apply before acting on a protocol mapping.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-4">The <code>sdf</code> URIs in a SCIM device object may refer to untrusted resources.
+Dereferencing them can expose local files or internal services, disclose
+credentials, or exhaust resources. Model retrieval policies need to apply to
+these URIs and any redirects. SCIM credentials need to be withheld unless
+separately authorized for the retrieval destination.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-5">SDF model references in a SCIM device object can reveal device type and
+capabilities.
+These device-to-model associations need the access protections described in <span><a href="https://rfc-editor.org/rfc/rfc9944#section-8" class="relref">Section 8</a> of [<a href="#RFC9944" class="cite xref">RFC9944</a>]</span>.<a href="#section-7-5" class="pilcrow">¶</a></p>
+<p id="section-7-6">BLE advertisements and BLE or Zigbee <code>connection_events</code> can reveal device
+presence and, through correlation over time, users' locations or activities.
+Deployments need to control access to gateway presence notifications and limit retention of stored observations.<a href="#section-7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
