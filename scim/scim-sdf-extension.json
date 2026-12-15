@@ -5,8 +5,9 @@
     "attributes": [
         {
             "name": "sdf",
-            "type": "string",
-            "description": "SDF models supported by the device.",
+            "type": "reference",
+            "referenceTypes": ["external"],
+            "description": "URIs of SDF models or definitions supported by the device.",
             "multiValued": true,
             "required": true,
             "caseExact": true,

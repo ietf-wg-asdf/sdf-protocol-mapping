@@ -43,26 +43,38 @@ components:
         endpointID:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 255
           example: 1
         clusterID:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 65535
           example: 6
         attributeID:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 65535
           example: 16
         attributeType:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 255
           example: 32
         profileID:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 65535
           example: 260
         manufacturerCode:
           type: integer
           format: int32
+          minimum: 0
+          maximum: 65535
           example: 4174
 
     ProtocolMap-Zigbee-Event:
@@ -73,6 +85,7 @@ components:
         zigbee:
           oneOf:
             - type: object
+              additionalProperties: false
               required:
                 - type
                 - endpointID
@@ -88,38 +101,55 @@ components:
                 endpointID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 1
                 clusterID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 6
                 attributeID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 16
                 attributeType:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 41
                 profileID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 260
                 manufacturerCode:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                 minReportingInterval:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 10
                 maxReportingInterval:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 300
                 reportableChange:
                   type: number
                   example: 50
             - type: object
+              additionalProperties: false
               required:
                 - type
                 - endpointID
@@ -135,27 +165,40 @@ components:
                 endpointID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 1
                 clusterID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 6
                 attributeID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 16
                 attributeType:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 41
                 profileID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 260
                 manufacturerCode:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
             - type: object
+              additionalProperties: false
               required:
                 - type
               properties:
@@ -165,6 +208,7 @@ components:
                   enum:
                     - connection_events
             - type: object
+              additionalProperties: false
               required:
                 - type
                 - endpointID
@@ -180,14 +224,20 @@ components:
                 endpointID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 1
                 clusterID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 6
                 commandID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 255
                   example: 1
                 direction:
                   type: string
@@ -198,10 +248,14 @@ components:
                 profileID:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 260
                 manufacturerCode:
                   type: integer
                   format: int32
+                  minimum: 0
+                  maximum: 65535
                   example: 4174
 
 ## Protocol mapping for Zigbee action
@@ -220,20 +274,30 @@ components:
             endpointID:
               type: integer
               format: int32
+              minimum: 0
+              maximum: 255
               example: 1
             clusterID:
               type: integer
               format: int32
+              minimum: 0
+              maximum: 65535
               example: 6
             commandID:
               type: integer
               format: int32
+              minimum: 0
+              maximum: 255
               example: 0
             profileID:
               type: integer
               format: int32
+              minimum: 0
+              maximum: 65535
               example: 260
             manufacturerCode:
               type: integer
               format: int32
+              minimum: 0
+              maximum: 65535
               example: 4174

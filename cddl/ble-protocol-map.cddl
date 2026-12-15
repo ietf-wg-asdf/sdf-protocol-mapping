@@ -3,6 +3,9 @@ $$SDF-PROPERTY-PROTOCOL-MAP //= (
 )
 
 ble-property = {
-  serviceID: text,
-  characteristicID: text
+  serviceID: ble-uuid,
+  characteristicID: ble-uuid
 }
+
+ble-uuid = text .regexp "[0-9A-Fa-f]{4}"
+         / text .regexp "[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}"
