@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T17:46:41.267033+00:00",
+  "timestamp": "2026-12-17T04:01:12.683218+00:00",
   "repo": "ietf-wg-asdf/sdf-protocol-mapping",
   "labels": [
     {
@@ -3823,7 +3823,7 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-15T01:45:43Z",
-      "updatedAt": "2026-12-15T01:45:43Z",
+      "updatedAt": "2026-12-16T10:19:47Z",
       "baseRepository": "ietf-wg-asdf/sdf-protocol-mapping",
       "baseRefName": "main",
       "baseRefOid": "79fd96c4901355b669dae23aa35b5958909d39bc",
@@ -3835,7 +3835,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOPSJ9A88AAAABe6CU4Q",
+          "commit": {
+            "abbreviatedOid": "7bd97f7"
+          },
+          "author": "lorenzocorneo",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T10:19:47Z",
+          "updatedAt": "2026-12-16T10:19:47Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
