@@ -5,9 +5,9 @@
 ASDF                                                            R. Mohan
 Internet-Draft                                              B. Brinckman
 Intended status: Standards Track                           Cisco Systems
-Expires: 18 June 2027                                          L. Corneo
+Expires: 21 June 2027                                          L. Corneo
                                                                 Ericsson
-                                                        15 December 2026
+                                                        18 December 2026
 
 
                           SDF Protocol Mapping
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -1110,9 +1110,18 @@ Table of Contents
    preserve the underlying protocol's security requirements.
 
    A tampered or untrusted SDF model can direct a gateway to read or
-   write unintended attributes or send unintended commands.  The model
-   checks in Section 8 of [RFC9880] apply before acting on a protocol
-   mapping.
+   write unintended attributes or send unintended commands.
+
+   As described in Section 8 of [RFC9880], implementations MUST
+   ascertain the provenance (and thus authenticity and integrity) and
+   applicability of the SDF models they use for protocol mapping before
+   acting on the mappings.  These checks apply to each component
+   combined into an SDF model.
+
+   SCIM servers MUST restrict updates to the sdf attribute to clients
+   authorized to change the device's model references.  If a reference
+   or the referenced model changes, implementations MUST repeat these
+   checks before using the updated mapping.
 
    The sdf URIs in a SCIM device object may refer to untrusted
    resources.  Dereferencing them can expose local files or internal
