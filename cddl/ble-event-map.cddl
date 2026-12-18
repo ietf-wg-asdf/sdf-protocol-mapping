@@ -4,6 +4,6 @@ $$SDF-EVENT-PROTOCOL-MAP //= (
 
 ble-event-map = {
   type: "gatt",
-  serviceID: text,
-  characteristicID: text
+  serviceID: ble-uuid,
+  characteristicID: ble-uuid
 } / { type: "advertisements" } / { type: "connection_events" }

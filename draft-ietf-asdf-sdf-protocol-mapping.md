@@ -114,7 +114,8 @@ mechanism by defining:
 - Two SDF protocol mappings for Bluetooth and Zigbee protocols, see {{ble-pm}}
   and {{zigbee-pm}} respectively.
 
-- An SDF model extension for SCIM. While SDF provides a way to describe a class
+- An SDF model extension for the System for Cross-domain Identity Management
+  (SCIM) {{!RFC7643}}. While SDF provides a way to describe a class
   of devices, SCIM describes a device instance. The SDF model extension for SCIM
   enables the inclusion of SDF models for the class of devices a device belongs
   to in the SCIM object, see {{scim-sdf-extension}}.
@@ -516,22 +517,22 @@ For example, a BLE protocol mapping for a temperature property:
 ~~~
 {: post="fold"}
 
-For a temperature property that has different mappings for read and write operations,
-here is an example of the BLE protocol mapping:
+For example, a device-specific thermostat service can expose a temperature
+setpoint through separate characteristics for reading and writing:
 
 ~~~ json
 {
   "sdfProperty": {
-    "temperature": {
+    "temperatureSetpoint": {
       "sdfProtocolMap": {
         "ble": {
           "read": {
-            "serviceID": "00001809-0000-1000-8000-00805f9b34fb",
-            "characteristicID": "00002a1c-0000-1000-8000-00805f9b34fb"
+            "serviceID": "299ae7ce-3473-40f5-b4c9-189bae2a2a61",
+            "characteristicID": "9c1e22c1-92c8-48e0-9c40-64ed1b302c64"
           },
           "write": {
-            "serviceID": "00001809-0000-1000-8000-00805f9b34fb",
-            "characteristicID": "00002a51-0000-1000-8000-00805f9b34fb"
+            "serviceID": "299ae7ce-3473-40f5-b4c9-189bae2a2a61",
+            "characteristicID": "de5414d8-95e6-42f5-a5a0-0029c41a4f33"
           }
         }
       }
@@ -603,6 +604,10 @@ The Zigbee protocol mapping allows SDF models to specify how properties,
 actions, and events should be accessed using the Zigbee protocol {{ZigbeeR232}}.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.
+
+Implementations MUST validate Zigbee integer values against the CDDL before
+converting them to the wire format and MUST NOT truncate or wrap values during
+conversion.
 
 ### Properties
 
@@ -694,8 +699,11 @@ Where:
   defined by the Zigbee Cluster Library {{ZCL8}} (e.g., unsigned
   and signed integers, floating point numbers), as opposed to "discrete" data types
   (e.g., booleans, enumerations, bitmaps), for which reporting a minimum
-  change is not meaningful. The value is interpreted in the same Zigbee data
-  type as the reported attribute's `attributeType`.
+  change is not meaningful. The value MUST be valid for the Zigbee data
+  type indicated by `attributeType`.
+
+When present, `minReportingInterval`, `maxReportingInterval`, and
+`reportableChange` MUST follow the Configure Reporting semantics of {{ZCL8}}.
 
 For example, a Zigbee event mapping for a temperature change report:
 
@@ -781,17 +789,18 @@ Where:
   {{zigmap1}} (optional).
 - `manufacturerCode` is the Zigbee manufacturer code of the command (optional).
 
-For example, a Zigbee protocol mapping to set a temperature:
+For example, a Zigbee protocol mapping for the Off command (`0x00`) in the
+On/Off cluster (`0x0006`):
 
 ~~~ json
 {
   "sdfAction": {
-    "setTemperature": {
+    "turnOff": {
       "sdfProtocolMap": {
         "zigbee": {
           "profileID": 260,
           "endpointID": 1,
-          "clusterID": 1026,
+          "clusterID": 6,
           "commandID": 0
         }
       }
@@ -838,8 +847,8 @@ Here is an example SCIM device schema extension with SDF models:
 ~~~
 {: post="fold"}
 
-An SDF model MUST be referenced with the `sdf` keyword inside the SCIM device
-schema as described in {{-scim-devices}}.
+A SCIM Device resource ({{-scim-devices}}) that uses this extension MUST
+reference its SDF models through the `sdf` attribute defined above.
 
 # Implementation Status
 {:removeinrfc="true"}
@@ -900,13 +909,26 @@ The security considerations in {{Section 8 of -sdf}} apply to this document as w
 When the SCIM SDF extension is used, the considerations in {{Section 8 of -scim-devices}} also
 apply.
 
-Each protocol mapped using this mechanism has its own security model.
-The protocol mapping mechanism defined in this document does not provide
-additional security beyond what is offered by the underlying protocols.
+The BLE and Zigbee mappings describe operations independently of the
+protocols' security mechanisms. Authentication and authorization mechanisms
+are outside the scope of this document. Before acting on a mapped operation,
+including one initiated by a device, implementations MUST apply the underlying
+protocol's security mechanisms, including any required peer authentication,
+and enforce applicable access controls. New protocol mapping specifications
+MUST preserve the underlying protocol's security requirements.
 
 A tampered or untrusted SDF model can direct a gateway to read or write
 unintended attributes or send unintended commands.
-The model checks in {{Section 8 of -sdf}} apply before acting on a protocol mapping.
+
+As described in {{Section 8 of -sdf}}, implementations MUST ascertain the
+provenance (and thus authenticity and integrity) and applicability of the SDF
+models they use for protocol mapping before acting on the mappings. These
+checks apply to each component combined into an SDF model.
+
+SCIM servers MUST restrict updates to the `sdf` attribute to clients authorized
+to change the device's model references. If a reference or the referenced model
+changes, implementations MUST repeat these checks before using the updated
+mapping.
 
 The `sdf` URIs in a SCIM device object may refer to untrusted resources.
 Dereferencing them can expose local files or internal services, disclose

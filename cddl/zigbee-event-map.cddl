@@ -7,8 +7,8 @@ zigbee-event-map = zigbee-attribute-reporting / zigbee-write-event / zigbee-conn
 zigbee-attribute-reporting = {
   type: "attribute_reporting",
   ~zigbee-property,
-  ? minReportingInterval: uint,
-  ? maxReportingInterval: uint,
+  ? minReportingInterval: 0..65535,
+  ? maxReportingInterval: 0..65535,
   ? reportableChange: number,
 }
 
@@ -23,10 +23,10 @@ zigbee-connection-event = {
 
 zigbee-cluster-command-event = {
   type: "cluster_command",
-  endpointID: uint,
-  clusterID: uint,
-  commandID: uint,
+  endpointID: 0..255,
+  clusterID: 0..65535,
+  commandID: 0..255,
   direction: "client_to_server" / "server_to_client",
-  ? profileID: uint,
-  ? manufacturerCode: uint,
+  ? profileID: 0..65535,
+  ? manufacturerCode: 0..65535,
 }

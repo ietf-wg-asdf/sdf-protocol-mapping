@@ -3,9 +3,9 @@ $$SDF-ACTION-PROTOCOL-MAP //= (
 )
 
 zigbee-action-map = {
-  endpointID: uint,
-  clusterID: uint,
-  commandID: uint,
-  ? profileID: uint,
-  ? manufacturerCode: uint,
+  endpointID: 0..255,
+  clusterID: 0..65535,
+  commandID: 0..255,
+  ? profileID: 0..65535,
+  ? manufacturerCode: 0..65535,
 }

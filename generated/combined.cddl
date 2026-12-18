@@ -29,9 +29,12 @@ $$SDF-PROPERTY-PROTOCOL-MAP //= (
 )
 
 ble-property = {
-  serviceID: text,
-  characteristicID: text
+  serviceID: ble-uuid,
+  characteristicID: ble-uuid
 }
+
+ble-uuid = text .regexp "[0-9A-Fa-f]{4}"
+         / text .regexp "[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}"
 
 $$SDF-EVENT-PROTOCOL-MAP //= (
   ble: ble-event-map
@@ -39,8 +42,8 @@ $$SDF-EVENT-PROTOCOL-MAP //= (
 
 ble-event-map = {
   type: "gatt",
-  serviceID: text,
-  characteristicID: text
+  serviceID: ble-uuid,
+  characteristicID: ble-uuid
 } / { type: "advertisements" } / { type: "connection_events" }
 
 $$SDF-PROPERTY-PROTOCOL-MAP //= (
@@ -48,12 +51,12 @@ $$SDF-PROPERTY-PROTOCOL-MAP //= (
 )
 
 zigbee-property = {
-  endpointID: uint,
-  clusterID: uint,
-  attributeID: uint,
-  attributeType: uint,
-  ? profileID: uint,
-  ? manufacturerCode: uint,
+  endpointID: 0..255,
+  clusterID: 0..65535,
+  attributeID: 0..65535,
+  attributeType: 0..255,
+  ? profileID: 0..65535,
+  ? manufacturerCode: 0..65535,
 }
 
 $$SDF-EVENT-PROTOCOL-MAP //= (
@@ -65,8 +68,8 @@ zigbee-event-map = zigbee-attribute-reporting / zigbee-write-event / zigbee-conn
 zigbee-attribute-reporting = {
   type: "attribute_reporting",
   ~zigbee-property,
-  ? minReportingInterval: uint,
-  ? maxReportingInterval: uint,
+  ? minReportingInterval: 0..65535,
+  ? maxReportingInterval: 0..65535,
   ? reportableChange: number,
 }
 
@@ -81,12 +84,12 @@ zigbee-connection-event = {
 
 zigbee-cluster-command-event = {
   type: "cluster_command",
-  endpointID: uint,
-  clusterID: uint,
-  commandID: uint,
+  endpointID: 0..255,
+  clusterID: 0..65535,
+  commandID: 0..255,
   direction: "client_to_server" / "server_to_client",
-  ? profileID: uint,
-  ? manufacturerCode: uint,
+  ? profileID: 0..65535,
+  ? manufacturerCode: 0..65535,
 }
 
 $$SDF-ACTION-PROTOCOL-MAP //= (
@@ -94,10 +97,10 @@ $$SDF-ACTION-PROTOCOL-MAP //= (
 )
 
 zigbee-action-map = {
-  endpointID: uint,
-  clusterID: uint,
-  commandID: uint,
-  ? profileID: uint,
-  ? manufacturerCode: uint,
+  endpointID: 0..255,
+  clusterID: 0..65535,
+  commandID: 0..255,
+  ? profileID: 0..65535,
+  ? manufacturerCode: 0..65535,
 }
 

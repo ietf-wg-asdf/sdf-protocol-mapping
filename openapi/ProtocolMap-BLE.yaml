@@ -12,6 +12,10 @@ paths: {}
 
 components:
   schemas:
+    BLE-UUID:
+      type: string
+      pattern: '^[0-9A-Fa-f]{4}([0-9A-Fa-f]{4}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12})?$'
+
 ## Protocol Mapping for BLE Property
     ProtocolMap-BLE-Propmap:
       required:
@@ -39,12 +43,12 @@ components:
       type: object
       properties:
         serviceID:
-          type: string
-          format: uuid
+          allOf:
+            - $ref: '#/components/schemas/BLE-UUID'
           example: 00001809-0000-1000-8000-00805f9b34fb
         characteristicID:
-          type: string
-          format: uuid
+          allOf:
+            - $ref: '#/components/schemas/BLE-UUID'
           example: 00002a1c-0000-1000-8000-00805f9b34fb
 
 ## Defines different types of BLE events
@@ -56,6 +60,7 @@ components:
         ble:
           oneOf:
             - type: object
+              additionalProperties: false
               required:
                 - type
                 - serviceID
@@ -67,12 +72,15 @@ components:
                   enum:
                     - gatt
                 serviceID:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/BLE-UUID'
                   example: 00001809-0000-1000-8000-00805f9b34fb
                 characteristicID:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/BLE-UUID'
                   example: 00002a1c-0000-1000-8000-00805f9b34fb
             - type: object
+              additionalProperties: false
               required:
                 - type
               properties:
@@ -82,6 +90,7 @@ components:
                   enum:
                     - advertisements
             - type: object
+              additionalProperties: false
               required:
                 - type
               properties:
