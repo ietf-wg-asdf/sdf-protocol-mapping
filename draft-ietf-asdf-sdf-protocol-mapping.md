@@ -81,26 +81,28 @@ protocol-specific operations. The protocol mapping mechanism allows SDF models
 to specify how properties, actions, and events should be accessed using a
 specific protocol. This document defines protocol mappings for Bluetooth Low
 Energy and Zigbee, and the mechanism can be extended to other protocols such as
-HTTP and CoAP. This document also describes a method to extend SCIM with an SDF
-model mapping.
+HTTP and the Constrained Application Protocol (CoAP). This document also
+describes a method to extend the System for Cross-domain Identity Management
+(SCIM) with an SDF model mapping.
 
 --- middle
 
 # Introduction
 
 The Semantic Definition Format (SDF) {{-sdf}} provides a protocol-agnostic way
-to describe IoT devices and their capabilities through properties, actions, and
-events (collectively called affordances). A device described by an SDF model, however, is
-accessed over a specific communication protocol. To interact with such a device
-based on its SDF model, there needs to be a mechanism to map the
+to describe Internet of Things (IoT) devices and their capabilities through
+properties, actions, and events (collectively called affordances). A device
+described by an SDF model, however, is accessed over a specific communication
+protocol. To interact with such a device based on its SDF model, there needs
+to be a mechanism to map the
 protocol-agnostic SDF definitions to the protocol-specific operations that
 access the device. Moreover, such a mechanism
 needs to be extensible for enabling implementers to provide novel SDF protocol
 mappings to expand the SDF ecosystem. SDF protocol mappings may target a variety
-of protocols spanning from non-IP protocols commonly used in IoT environments,
-such as {{BLE70}} and {{ZigbeeR232}}, to IP-based protocols such as HTTP
-{{?RFC9110}} and CoAP {{?RFC7252}}. This document provides the required
-mechanism by defining:
+of protocols ranging from non-IP protocols commonly used in IoT environments,
+such as Bluetooth Low Energy (BLE) {{BLE70}} and Zigbee {{ZigbeeR232}}, to
+IP-based protocols such as HTTP {{?RFC9110}} and CoAP {{?RFC7252}}. This document
+provides the required mechanism by defining:
 
 - The `sdfProtocolMap` quality, which allows SDF models to include
   protocol-specific mapping information attached to the protocol-agnostic
@@ -120,7 +122,7 @@ mechanism by defining:
   to in the SCIM object, see {{scim-sdf-extension}}.
 
 - An IANA registry for defining additional SDF protocol mappings (in addition to
-  the BLE and Zigbee provided in this document), see {{iana-prot-map}}.
+  the BLE and Zigbee mappings provided in this document), see {{iana-prot-map}}.
 
 # Conventions and Definitions
 
@@ -140,8 +142,10 @@ endpoint.
 The value of the `sdfProtocolMap` quality is a JSON object nested inside an SDF
 affordance definition (`sdfProperty`, `sdfAction`, or `sdfEvent`).
 Protocol-specific attributes are embedded within this object, keyed by a
-protocol name registered in the IANA "SDF Protocol Mapping" registry
-({{iana-prot-map}}), e.g., "ble" or "zigbee".
+protocol map name registered in the IANA "SDF Protocol Mapping" registry
+({{iana-prot-map}}), e.g., "ble" or "zigbee". The registry's "Protocol Map
+Name" column gives this key; the "Protocol Name" column gives its
+human-readable name.
 
 An implementation SHOULD ignore mappings for protocols it does not recognize or support.
 A device can expose the same affordance over multiple protocols, each with its own protocol-specific mapping.
@@ -192,7 +196,7 @@ rule of {{Appendix A of -sdf}} is used to add protocol mapping to
 
 The generic `property-protocol-map` ({{sdf-prop-ext}}) captures the common
 structure of property protocol mappings. The `name` parameter is the protocol
-name and `props` is the protocol-specific map of attributes. A protocol can
+map name and `props` is the protocol-specific map of attributes. A protocol can
 provide either:
 
 - A single mapping that applies to both read and write operations, or
@@ -204,10 +208,10 @@ To keep these two forms unambiguous, the protocol-specific attribute map
 
 To extend `$$SDF-PROPERTY-PROTOCOL-MAP` for a new protocol (e.g.,
 "new-protocol"), implementers MUST use the `property-protocol-map` generic with
-the protocol name and a map type defining the protocol-specific attributes.
+the protocol map name and a map type defining the protocol-specific attributes.
 
-The protocol `name` (e.g., "new-protocol") MUST be
-registered in the IANA registry defined in {{iana-prot-map}}.
+The protocol map name (e.g., "new-protocol") MUST be registered in the IANA
+registry defined in {{iana-prot-map}}.
 
 For a fictitious "new-protocol" that uses the same attributes for both read
 and write operations, the generic invocation could be defined as:
@@ -330,8 +334,8 @@ rule of {{Appendix A of -sdf}} is used to add protocol mapping to
 
 Actions use a simpler structure than properties, as they do not require the
 read/write distinction. To extend `$$SDF-ACTION-PROTOCOL-MAP` for a new
-protocol, implementers MUST add a group entry that maps the protocol name to the
-protocol-specific attributes. For example, an extension for a fictitious
+protocol, implementers MUST add a group entry that maps the protocol map name
+to the protocol-specific attributes. For example, an extension for a fictitious
 "new-protocol" could be defined as:
 
 ~~~ cddl
@@ -375,8 +379,8 @@ rule of {{Appendix A of -sdf}} is used to add protocol mapping to
 
 Events follow the same simple pattern as actions. To extend
 `$$SDF-EVENT-PROTOCOL-MAP` for a new protocol, implementers MUST add a group entry
-that maps the protocol name to the protocol-specific attributes. For example, an
-extension for a fictitious "new-protocol" could be defined as:
+that maps the protocol map name to the protocol-specific attributes. For
+example, an extension for a fictitious "new-protocol" could be defined as:
 
 ~~~ cddl
 $$SDF-EVENT-PROTOCOL-MAP //= (
@@ -480,7 +484,7 @@ This section defines the protocol mappings registered by this document.
 ## BLE {#ble-pm}
 
 The BLE protocol mapping allows SDF models to specify how properties and events
-should be accessed using Bluetooth Low Energy (BLE) protocol {{BLE70}}. The
+should be accessed using the BLE protocol {{BLE70}}. The
 mapping includes details such as service IDs and characteristic IDs that are
 used to access the corresponding SDF affordances.
 
@@ -554,7 +558,8 @@ the event.
 
 Where:
 
-- `type` specifies the type of BLE event, such as "gatt" for GATT events,
+- `type` specifies the type of BLE event, such as "gatt" for Generic Attribute
+  Profile (GATT) events,
   "advertisements" for advertisement events, or "connection_events" for
   connection-related events.
 - `serviceID` and `characteristicID` identify the GATT service and
@@ -804,8 +809,8 @@ For example, a Zigbee protocol mapping to set a temperature:
 # SCIM SDF Extension {#scim-sdf-extension}
 
 While SDF provides a way to describe a device class and SCIM defines a device
-instance, a method is needed to associate a mapping between an instance of a
-device and its associated SDF models. To accomplish this, this document defines
+instance, a method is needed to associate an instance of a device with its
+associated SDF models. To accomplish this, this document defines
 a SCIM extension ({{scim-sdf-extension-schema}}) that can be used in conjunction
 with {{-scim-devices}}. Implementation
 of this SCIM extension is OPTIONAL and independent of the protocol mapping
@@ -1000,7 +1005,8 @@ This appendix contains the combined CDDL definitions for the SDF protocol mappin
 
 # OpenAPI Definition
 
-The following non-normative model is provided for convenience of the implementer.
+The following non-normative model is provided for the convenience of
+implementers.
 
 ~~~~~~ yaml
 {::include-fold openapi/ProtocolMap.yaml}
