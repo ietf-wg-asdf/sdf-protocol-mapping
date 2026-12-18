@@ -605,11 +605,9 @@ actions, and events should be accessed using the Zigbee protocol {{ZigbeeR232}}.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.
 
-The CDDL ranges for Zigbee fields reflect their unsigned wire widths.
-Implementations MUST reject mappings with integer values outside those ranges
-before converting them to Zigbee fields. Conversions MUST preserve the exact
-value without truncation or wraparound. Implementations MUST also check that
-the values are valid for the mapped operation under {{ZigbeeR232}} and {{ZCL8}}.
+Implementations MUST validate Zigbee integer values against the CDDL before
+converting them to the wire format and MUST NOT truncate or wrap values during
+conversion.
 
 ### Properties
 
@@ -704,13 +702,8 @@ Where:
   change is not meaningful. The value MUST be valid for the Zigbee data
   type indicated by `attributeType`.
 
-Reporting intervals use the Configure Reporting semantics of {{ZCL8}}.
-When both intervals are present and `maxReportingInterval` is between 1 and
-65534 inclusive, `minReportingInterval` MUST be less than or equal to
-`maxReportingInterval`. A maximum of 65535 (0xFFFF) disables reporting.
-A maximum of zero disables periodic reports while retaining change-based
-reporting, except that a minimum of 65535 together with a maximum of zero
-restores the default reporting configuration.
+When present, `minReportingInterval`, `maxReportingInterval`, and
+`reportableChange` MUST follow the Configure Reporting semantics of {{ZCL8}}.
 
 For example, a Zigbee event mapping for a temperature change report:
 
@@ -926,7 +919,16 @@ MUST preserve the underlying protocol's security requirements.
 
 A tampered or untrusted SDF model can direct a gateway to read or write
 unintended attributes or send unintended commands.
-The model checks in {{Section 8 of -sdf}} apply before acting on a protocol mapping.
+
+As described in {{Section 8 of -sdf}}, implementations MUST ascertain the
+provenance (and thus authenticity and integrity) and applicability of the SDF
+models they use for protocol mapping before acting on the mappings. These
+checks apply to each component combined into an SDF model.
+
+SCIM servers MUST restrict updates to the `sdf` attribute to clients authorized
+to change the device's model references. If a reference or the referenced model
+changes, implementations MUST repeat these checks before using the updated
+mapping.
 
 The `sdf` URIs in a SCIM device object may refer to untrusted resources.
 Dereferencing them can expose local files or internal services, disclose
