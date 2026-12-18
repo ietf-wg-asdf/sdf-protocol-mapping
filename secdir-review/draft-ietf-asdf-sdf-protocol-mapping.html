@@ -2004,11 +2004,9 @@ absent when <code>type</code> is <code>"advertisements"</code> or <code>"connect
 actions, and events should be accessed using the Zigbee protocol <span>[<a href="#ZigbeeR232" class="cite xref">ZigbeeR232</a>]</span>.
 The mapping includes details such as cluster IDs and attribute IDs that are used
 to access the corresponding SDF affordances.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2-2">The CDDL ranges for Zigbee fields reflect their unsigned wire widths.
-Implementations <span class="bcp14">MUST</span> reject mappings with integer values outside those ranges
-before converting them to Zigbee fields. Conversions <span class="bcp14">MUST</span> preserve the exact
-value without truncation or wraparound. Implementations <span class="bcp14">MUST</span> also check that
-the values are valid for the mapped operation under <span>[<a href="#ZigbeeR232" class="cite xref">ZigbeeR232</a>]</span> and <span>[<a href="#ZCL8" class="cite xref">ZCL8</a>]</span>.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">Implementations <span class="bcp14">MUST</span> validate Zigbee integer values against the CDDL before
+converting them to the wire format and <span class="bcp14">MUST NOT</span> truncate or wrap values during
+conversion.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
 <div id="properties-1">
 <section id="section-4.2.1">
           <h4 id="name-properties-2">
@@ -2200,13 +2198,8 @@ change is not meaningful. The value <span class="bcp14">MUST</span> be valid for
 type indicated by <code>attributeType</code>.<a href="#section-4.2.2-4.6.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-4.2.2-5">Reporting intervals use the Configure Reporting semantics of <span>[<a href="#ZCL8" class="cite xref">ZCL8</a>]</span>.
-When both intervals are present and <code>maxReportingInterval</code> is between 1 and
-65534 inclusive, <code>minReportingInterval</code> <span class="bcp14">MUST</span> be less than or equal to
-<code>maxReportingInterval</code>. A maximum of 65535 (0xFFFF) disables reporting.
-A maximum of zero disables periodic reports while retaining change-based
-reporting, except that a minimum of 65535 together with a maximum of zero
-restores the default reporting configuration.<a href="#section-4.2.2-5" class="pilcrow">¶</a></p>
+<p id="section-4.2.2-5">When present, <code>minReportingInterval</code>, <code>maxReportingInterval</code>, and
+<code>reportableChange</code> <span class="bcp14">MUST</span> follow the Configure Reporting semantics of <span>[<a href="#ZCL8" class="cite xref">ZCL8</a>]</span>.<a href="#section-4.2.2-5" class="pilcrow">¶</a></p>
 <p id="section-4.2.2-6">For example, a Zigbee event mapping for a temperature change report:<a href="#section-4.2.2-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-4.2.2-7">
 <pre>{
